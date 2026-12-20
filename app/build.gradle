@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.emily.musely'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.emily.musely'
+        minSdk 24
+        targetSdk 34
+        versionCode 71
+        versionName '1.9.41'
+    }
+    signingConfigs {
+        release {
+            storeFile file('../musely-release.jks')
+            storePassword System.getenv('MUSELY_KEYSTORE_PASSWORD')
+            keyAlias 'musely'
+            keyPassword System.getenv('MUSELY_KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.release; minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.5.0'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.5.0'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.5.0'
+    implementation 'dev.jdtech.mpv:libmpv:1.1.0'
+    implementation 'androidx.media3:media3-ui:1.5.0'
+    implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.5.0+1'
+    implementation 'com.google.zxing:core:3.5.3'
+}

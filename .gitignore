@@ -1,0 +1,15 @@
+# Signing keys and personal presets — never commit
+*.jks
+*.keystore
+manual/personal-defaults.properties
+local.properties
+
+# Build outputs and dependency binaries
+.gradle/
+app/build/
+manual/work/
+manual/deps/
+manual/*.apk
+manual/*.idsig
+*.apk
+*.idsig
